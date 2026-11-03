@@ -1,0 +1,14 @@
+[
+  { "vare": "sykkel, rød", "antall": 0, "merknad": "Ny forsendelse ventes 27. desember" },
+  { "vare": "sykkel, blå", "antall": 12 },
+  { "vare": "bok om hester", "antall": 40 },
+  { "vare": "tøykatt", "antall": 25 },
+  { "vare": "drone", "antall": 3, "merknad": "Krever voksen til stede, se etiketten" },
+  { "vare": "byggesett med tog", "antall": 18 },
+  { "vare": "fotball", "antall": 60 },
+  { "vare": "dukkevogn", "antall": 7 },
+  { "vare": "mobiltelefon", "antall": 0, "merknad": "Verkstedet lager ikke mobiltelefoner" },
+  { "vare": "dinosaur som brøler", "antall": 9 },
+  { "vare": "skøyter", "antall": 30, "merknad": "Størrelse må avklares" },
+  { "vare": "tøyhund", "antall": 14 }
+]

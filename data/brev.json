@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "fra": "Emma",
+    "alder": 7,
+    "sted": "Snøfjell",
+    "mottatt": "2026-12-01",
+    "tekst": "Kjære nissen. Jeg har vært snill nesten hele året. Jeg ønsker meg en rød sykkel, en bok om hester og en kattunge. Hvis det ikke går med kattungen, går det fint med en tøykatt. Hilsen Emma"
+  },
+  {
+    "id": 2,
+    "fra": "Jonas",
+    "alder": 9,
+    "sted": "Granli",
+    "mottatt": "2026-12-03",
+    "tekst": "Hei nissen! Jeg vil ha en drone, et byggesett med tog og en fotball. Lillesøsteren min Ida (4) ønsker seg en dukkevogn, men hun kan ikke skrive selv. Mvh Jonas"
+  },
+  {
+    "id": 3,
+    "fra": "Sofie",
+    "alder": 11,
+    "sted": "Isbre",
+    "mottatt": "2026-12-05",
+    "tekst": "Nissen. Jeg vet at du ikke finnes, men i tilfelle: en mobiltelefon. Bare det. Sofie"
+  },
+  {
+    "id": 4,
+    "fra": "Aksel",
+    "alder": 6,
+    "sted": "Pepperdal",
+    "mottatt": "2026-12-08",
+    "tekst": "Til nissen. Jeg vil ha en dinosaur som brøler, skøyter og en hund. Mamma sier at hund ikke går. Aksel"
+  }
+]

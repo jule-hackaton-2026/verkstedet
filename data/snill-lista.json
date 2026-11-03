@@ -1,0 +1,8 @@
+[
+  { "navn": "Emma", "sted": "Snøfjell", "status": "snill" },
+  { "navn": "Jonas", "sted": "Granli", "status": "snill" },
+  { "navn": "Ida", "sted": "Granli", "status": "snill" },
+  { "navn": "Sofie", "sted": "Isbre", "status": "sjekkes to ganger", "notat": "Har sagt at nissen ikke finnes. Ikke slemt, men det er notert." },
+  { "navn": "Aksel", "sted": "Pepperdal", "status": "slem", "notat": "Ført 12. november: bet storebror. Sjekket på nytt 20. november: sa unnskyld og har vært snill siden." },
+  { "navn": "Emma", "sted": "Granli", "status": "slem", "notat": "En annen Emma." }
+]
