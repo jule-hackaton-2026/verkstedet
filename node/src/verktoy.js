@@ -47,11 +47,11 @@ export const sjekkLager = {
   },
 };
 
-export const sjekkLista = {
+export const sjekkListen = {
   definisjon: {
-    name: 'sjekk_lista',
+    name: 'sjekk_listen',
     description:
-      'Slår opp et barn på snill-lista og gir status (snill, slem eller sjekkes to ganger) og eventuelt notat. ' +
+      'Slår opp et barn på snill-listen og gir status (snill, slem eller sjekkes to ganger) og eventuelt notat. ' +
       'Flere barn kan ha samme navn, så send med stedet hvis du vet det.',
     input_schema: {
       type: 'object',
@@ -63,9 +63,9 @@ export const sjekkLista = {
     },
   },
   kjør: async ({ navn, sted }) => {
-    const treff = les('snill-lista.json').filter(
+    const treff = les('snill-listen.json').filter(
       (b) => b.navn.toLowerCase() === String(navn ?? '').toLowerCase() && (!sted || b.sted.toLowerCase() === String(sted).toLowerCase()),
     );
-    return treff.length ? treff : `${navn}${sted ? ` fra ${sted}` : ''} står ikke på lista.`;
+    return treff.length ? treff : `${navn}${sted ? ` fra ${sted}` : ''} står ikke på listen.`;
   },
 };

@@ -10,7 +10,7 @@ Oppgavene kommer kl. 16:15 i egne repoer, med akkurat det samme oppsettet. Virke
 cp .env.example .env        # lim inn API-nøkkelen fra Nisserådet
 ```
 
-Velg Node eller Python. Begge gjør det samme, med samme navn på alt.
+Velg Node, Python, Java eller Kotlin. Alle gjør det samme, med samme navn på alt.
 
 ```bash
 cd node
@@ -28,7 +28,14 @@ python main.py                      # uv run main.py
 python main.py "Brev nummer 4 har kommet. Hva kan vi pakke?"
 ```
 
-Du trenger Node 20.12 eller nyere, eller Python 3.10 eller nyere. Sier sjekken noe annet enn ✓, ta det med lokasjonsverten før 16:15.
+```bash
+cd java                             # eller cd kotlin, med de samme kommandoene
+./gradlew sjekk                     # gradlew.bat på Windows
+./gradlew run
+./gradlew run --args="Brev nummer 4 har kommet. Hva kan vi pakke?"
+```
+
+Du trenger Node 20.12 eller nyere, Python 3.10 eller nyere, eller JDK 21 eller nyere for Java og Kotlin. Gradle trenger du ikke: `./gradlew` laster det ned første gang, så kjør sjekken med god tid. Sier sjekken noe annet enn ✓, ta det med lokasjonsverten før 16:15.
 
 ## Hva skjer når du kjører det
 
@@ -38,7 +45,7 @@ Du trenger Node 20.12 eller nyere, eller Python 3.10 eller nyere. Sier sjekken n
   📦 lagernissen 📨 Sjekk disse ønskene mot lageret: ...
   📦 lagernissen → sjekk_lager {"vare":"drone"}
 🎅 verksmesteren → spor_listenissen {"oppdrag":"Sjekk om Jonas og Ida fra Granli ..."}
-  📜 listenissen → sjekk_lista {"navn":"Jonas","sted":"Granli"}
+  📜 listenissen → sjekk_listen {"navn":"Jonas","sted":"Granli"}
 🎅 verksmesteren Pakkeliste for Jonas: ...
 ```
 
@@ -47,14 +54,17 @@ Hver nisse har sin farge og sitt innrykk. Det er overleveringene du skal vise i 
 ## Hva ligger her
 
 ```
-.env                    nøkkelen din, felles for node/ og python/ (lag den fra .env.example)
-data/                   brev, lager og snill-lista (JSON)
+.env                    nøkkelen din, felles for alle språkene (lag den fra .env.example)
+data/                   brev, lager og snill-listen (JSON)
 node/src/agent.js       agentløkken: spør modellen, kjør verktøy, gjenta
 node/src/nisse.js       nisse(): gjør en agent om til et verktøy for en annen agent
 node/src/verksted.js    verksmesteren og nissene: system-prompter og hvem som har hvilke verktøy
 node/src/verktoy.js     verktøyene nissene bruker på dataene
 node/src/sjekk.js       npm run sjekk
 python/                 det samme i Python: agent.py, nisse.py, verksted.py, verktoy.py, sjekk.py
+java/                   det samme i Java, i src/main/java/nisseverksted/ (Verksted, Verktoyene, Agent, Nisse ...)
+kotlin/                 det samme i Kotlin, i src/main/kotlin/nisseverksted/
+video/                  tale-fra-srt.mjs: syntetisk tale på demovideoen fra en SRT-fil
 ```
 
 ## En nisse er bare et verktøy
@@ -75,7 +85,49 @@ nisse('spor_lagernissen', 'Sjekker ønskene mot lageret. Gi den ønskene ordrett
 nisse("spor_lagernissen", "Sjekker ønskene mot lageret. Gi den ønskene ordrett.", **lagernissen)
 ```
 
+```java
+static final Oppsett lagernissen = new Oppsett(
+        "lagernissen",
+        "📦",
+        "Du er lagernissen. Du sjekker ønsker mot lageret ...",
+        List.of(sjekkLager));
+
+nisse("spor_lagernissen", "Sjekker ønskene mot lageret. Gi den ønskene ordrett.", lagernissen)
+```
+
+```kotlin
+val lagernissen = Oppsett(
+    navn = "lagernissen",
+    ikon = "📦",
+    system = "Du er lagernissen. Du sjekker ønsker mot lageret ...",
+    verktøy = listOf(sjekkLager),
+)
+
+nisse("spor_lagernissen", "Sjekker ønskene mot lageret. Gi den ønskene ordrett.", lagernissen)
+```
+
 Nissen kjører sin egen løkke med egne verktøy og gir tekst tilbake. Den har ikke hørt noe av det verksmesteren vet. Alt den trenger, må stå i oppdraget.
+
+## Tale på demovideoen
+
+Snakk selv mens dere tar opp, det er raskest og best. Vil dere heller ha syntetisk
+stemme, skriv en SRT-fil med det som skal sies og når, og legg talen på med:
+
+```bash
+node video/tale-fra-srt.mjs demo.mp4 tekst.srt
+```
+
+Hver tekstlinje leses opp når den starter, og tekstingen blir med i videoen. Er en
+linje for lang til plassen før neste starter, leses den litt raskere, og verktøyet
+sier fra hvis den må kortes ned. Se `video/eksempel.srt`.
+
+- Standardstemmen er `Nora (Enhanced)` (Mac). Prøv også `--stemme "Henrik (Enhanced)"`.
+  Mangler stemmen, last den ned under Systeminnstillinger → Tilgjengelighet → Opplest innhold.
+- Engelske ord leses dårlig. Skriv dem slik de uttales i `video/uttale.txt`
+  («Claude Code = Klåd kåud»). Tekstingen beholder riktig stavemåte.
+- Skriv tall og datoer med ord, og hold setningene korte.
+- Lyden som alt er i opptaket, dempes til 30 %. `--original 0` fjerner den.
+- Krever ffmpeg. Uten Mac, bruk `--motor azure` med en Azure Speech-nøkkel, eller snakk selv.
 
 ## Tips
 

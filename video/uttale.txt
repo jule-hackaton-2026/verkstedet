@@ -1,0 +1,8 @@
+# Uttale for norske stemmer. Talen leser høyre side, tekstingen beholder venstre.
+# Ett ord eller uttrykk per linje: original = slik det skal uttales.
+Claude Code = Klåd kåud
+Claude = Klåd
+API = a-pe-i
+Teams = Tiims
+GitHub = gitt-hobb
+JSON = djeisn

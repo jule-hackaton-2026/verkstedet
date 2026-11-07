@@ -4,7 +4,7 @@ hverandre. Alt de trenger å vite, må stå i oppdraget fra verksmesteren.
 """
 
 from nisse import nisse
-from verktoy import les_brev, sjekk_lager, sjekk_lista
+from verktoy import les_brev, sjekk_lager, sjekk_listen
 
 lagernissen = {
     "navn": "lagernissen",
@@ -20,12 +20,12 @@ lagernissen = {
 listenissen = {
     "navn": "listenissen",
     "ikon": "📜",
-    "system": """Du er listenissen i nisseverkstedet. Du sjekker om barn står som snille på lista.
+    "system": """Du er listenissen i nisseverkstedet. Du sjekker om barn står som snille på listen.
 
 - Slå opp hvert barn. Bruk stedet når du har det, for flere barn kan ha samme navn.
 - Svar med status og notat for hvert barn. Er notatet nyere enn statusen, si det.
-- Står ikke barnet på lista, si det rett ut. Ikke gjett.""",
-    "verktøy": [sjekk_lista],
+- Står ikke barnet på listen, si det rett ut. Ikke gjett.""",
+    "verktøy": [sjekk_listen],
 }
 
 verksmester = {
@@ -40,7 +40,7 @@ verksmester = {
     "verktøy": [
         les_brev,
         nisse("spor_lagernissen", "Sjekker ønskene mot lageret. Gi den ønskene ordrett.", **lagernissen),
-        nisse("spor_listenissen", "Sjekker om barn står som snille på lista. Gi den navn og sted.", **listenissen),
+        nisse("spor_listenissen", "Sjekker om barn står som snille på listen. Gi den navn og sted.", **listenissen),
     ],
 }
 

@@ -64,20 +64,20 @@ sjekk_lager = {
 }
 
 
-def _sjekk_lista(navn, sted=None):
+def _sjekk_listen(navn, sted=None):
     treff = [
         b
-        for b in _les("snill-lista.json")
+        for b in _les("snill-listen.json")
         if b["navn"].lower() == str(navn or "").lower() and (not sted or b["sted"].lower() == str(sted).lower())
     ]
-    return treff or f"{navn}{f' fra {sted}' if sted else ''} står ikke på lista."
+    return treff or f"{navn}{f' fra {sted}' if sted else ''} står ikke på listen."
 
 
-sjekk_lista = {
+sjekk_listen = {
     "definisjon": {
-        "name": "sjekk_lista",
+        "name": "sjekk_listen",
         "description": (
-            "Slår opp et barn på snill-lista og gir status (snill, slem eller sjekkes to ganger) og eventuelt notat. "
+            "Slår opp et barn på snill-listen og gir status (snill, slem eller sjekkes to ganger) og eventuelt notat. "
             "Flere barn kan ha samme navn, så send med stedet hvis du vet det."
         ),
         "input_schema": {
@@ -89,5 +89,5 @@ sjekk_lista = {
             "required": ["navn"],
         },
     },
-    "kjør": _sjekk_lista,
+    "kjør": _sjekk_listen,
 }
