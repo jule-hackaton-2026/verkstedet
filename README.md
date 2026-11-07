@@ -10,7 +10,7 @@ Oppgavene kommer kl. 16:15 i egne repoer, med akkurat det samme oppsettet. Virke
 cp .env.example .env        # lim inn API-nøkkelen fra Nisserådet
 ```
 
-Velg Node, Python, Java eller Kotlin. Alle gjør det samme, med samme navn på alt.
+Velg Node, Python, Java, Kotlin eller Go. Alle gjør det samme, med samme navn på alt.
 
 ```bash
 cd node
@@ -35,7 +35,14 @@ cd java                             # eller cd kotlin, med de samme kommandoene
 ./gradlew run --args="Brev nummer 4 har kommet. Hva kan vi pakke?"
 ```
 
-Du trenger Node 20.12 eller nyere, Python 3.10 eller nyere, eller JDK 21 eller nyere for Java og Kotlin. Gradle trenger du ikke: `./gradlew` laster det ned første gang, så kjør sjekken med god tid. Sier sjekken noe annet enn ✓, ta det med lokasjonsverten før 16:15.
+```bash
+cd go
+go run ./sjekk                      # ett kort kall: virker nøkkelen og modellen?
+go run .
+go run . "Brev nummer 4 har kommet. Hva kan vi pakke?"
+```
+
+Du trenger Node 20.12 eller nyere, Python 3.10 eller nyere, JDK 21 eller nyere for Java og Kotlin, eller Go 1.24 eller nyere. Gradle trenger du ikke: `./gradlew` laster det ned første gang, så kjør sjekken med god tid. Sier sjekken noe annet enn ✓, ta det med lokasjonsverten før 16:15.
 
 ## Hva skjer når du kjører det
 
@@ -64,6 +71,7 @@ node/src/sjekk.js       npm run sjekk
 python/                 det samme i Python: agent.py, nisse.py, verksted.py, verktoy.py, sjekk.py
 java/                   det samme i Java, i src/main/java/nisseverksted/ (Verksted, Verktoyene, Agent, Nisse ...)
 kotlin/                 det samme i Kotlin, i src/main/kotlin/nisseverksted/
+go/                     det samme i Go: verksted.go, verktoyene.go, og agent/ med løkken og Nisse()
 video/                  tale-fra-srt.mjs: syntetisk tale på demovideoen fra en SRT-fil
 ```
 
@@ -104,6 +112,17 @@ val lagernissen = Oppsett(
 )
 
 nisse("spor_lagernissen", "Sjekker ønskene mot lageret. Gi den ønskene ordrett.", lagernissen)
+```
+
+```go
+var lagernissen = agent.Oppsett{
+	Navn:    "lagernissen",
+	Ikon:    "📦",
+	System:  "Du er lagernissen. Du sjekker ønsker mot lageret ...",
+	Verktoy: []agent.Verktoy{sjekkLager},
+}
+
+agent.Nisse("spor_lagernissen", "Sjekker ønskene mot lageret. Gi den ønskene ordrett.", lagernissen)
 ```
 
 Nissen kjører sin egen løkke med egne verktøy og gir tekst tilbake. Den har ikke hørt noe av det verksmesteren vet. Alt den trenger, må stå i oppdraget.
