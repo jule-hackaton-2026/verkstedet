@@ -1,13 +1,13 @@
 # 🎅 Verkstedet
 
-Her tester du oppsettet før julehackatonet. Ingen oppgaver, bare et lite nisseverksted som virker: verksmesteren leser et brev til nissen, gir jobben til to nisser og setter sammen en pakkeliste.
+Her tester du oppsettet før hackatonet. Ingen oppgaver, bare et lite nisseverksted som virker: verksmesteren leser et brev til nissen, gir jobben til to nisser og setter sammen en pakkeliste.
 
-Oppgavene kommer kl. 16:15 i egne repoer, med akkurat det samme oppsettet. Virker dette, virker de.
+Oppgavene kommer når hackatonet starter, i egne repoer med akkurat det samme oppsettet. Virker dette, virker de.
 
 ## Kom i gang
 
 ```bash
-cp .env.example .env        # lim inn API-nøkkelen fra Nisserådet
+cp .env.example .env        # lim inn API-nøkkelen du har fått av arrangørene
 ```
 
 Velg Node, Python, Java, Kotlin eller Go. Alle gjør det samme, med samme navn på alt.
@@ -42,7 +42,7 @@ go run .
 go run . "Brev nummer 4 har kommet. Hva kan vi pakke?"
 ```
 
-Du trenger Node 20.12 eller nyere, Python 3.10 eller nyere, JDK 21 eller nyere for Java og Kotlin, eller Go 1.24 eller nyere. Gradle trenger du ikke: `./gradlew` laster det ned første gang, så kjør sjekken med god tid. Sier sjekken noe annet enn ✓, ta det med lokasjonsverten før 16:15.
+Du trenger Node 20.12 eller nyere, Python 3.10 eller nyere, JDK 21 eller nyere for Java og Kotlin, eller Go 1.24 eller nyere. Gradle trenger du ikke: `./gradlew` laster det ned første gang, så kjør sjekken med god tid. Sier sjekken noe annet enn ✓, ta det med arrangørene før oppgavene slippes. Har du ikke fått nøkkelen ennå, sier sjekken bare at den mangler, og da vet du at resten virker.
 
 ## Hva skjer når du kjører det
 
