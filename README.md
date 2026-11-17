@@ -58,6 +58,18 @@ Du trenger Node 20.12 eller nyere, Python 3.10 eller nyere, JDK 21 eller nyere f
 
 Hver nisse har sin farge og sitt innrykk. Det er overleveringene du skal vise i demoen.
 
+## Hendelsesloggen
+
+Agentløkken skriver hver hendelse fra siste kjøring til `logg/verksted.js`, én linje per hendelse:
+hvem som starter, tenker (med tokens), bruker et verktøy, gir en nisse et oppdrag og får svar. Bruk den
+hvis dere vil lage noe eget, eller la den ligge. Formatet:
+
+```js
+verksted({"n":4,"ms":5,"type":"oppdrag","agent":"verksmesteren","til":"lagernissen","verktoy":"spor_lagernissen","tekst":"..."});
+```
+
+Typene er `start`, `tenker`, `verktoy`, `oppdrag`, `svar` og `ferdig`. `VERKSTED_LOGG=0` i `.env` slår den av.
+
 ## Hva ligger her
 
 ```
@@ -73,6 +85,7 @@ java/                   det samme i Java, i src/main/java/nisseverksted/ (Verkst
 kotlin/                 det samme i Kotlin, i src/main/kotlin/nisseverksted/
 go/                     det samme i Go: verksted.go, verktoyene.go, og agent/ med løkken og Nisse()
 video/                  tale-fra-srt.mjs: syntetisk tale på demovideoen fra en SRT-fil
+logg/verksted.js        hendelsene fra siste kjøring (ikke i git)
 ```
 
 ## En nisse er bare et verktøy
